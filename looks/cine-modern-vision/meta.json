@@ -1,0 +1,23 @@
+{
+  "id": "cine-modern-vision",
+  "name": "Modern Vision",
+  "short": "VISN",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "现代剧情片高动态平衡色彩预设。",
+  "tags": [
+    "cinema",
+    "modern",
+    "balanced"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

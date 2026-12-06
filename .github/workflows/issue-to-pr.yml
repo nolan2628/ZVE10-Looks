@@ -1,0 +1,133 @@
+name: Process Look Submission Issue
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+jobs:
+  precheck:
+    if: |
+      (github.event.action == 'opened' || github.event.action == 'edited') &&
+      contains(github.event.issue.labels.*.name, 'look-submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate submission format
+        id: check
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -c "import os, pathlib; pathlib.Path('/tmp/issue_body.md').write_text(os.environ['ISSUE_BODY'], encoding='utf-8')"
+          if out=$(python scripts/process_issue_submission.py --body-file /tmp/issue_body.md --author "$ISSUE_AUTHOR" 2>&1); then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "msg=$out" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "msg<<EOF"
+              echo "$out"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Comment precheck result
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ok = '${{ steps.check.outputs.ok }}' === 'true';
+            const msg = `${{ steps.check.outputs.msg }}`;
+            const body = ok
+              ? `✅ **自动预检通过**：\`${msg}\`\n\n维护者确认版权与效果后，只要打上 \`approved\` 标签即可自动创建 PR 并同步至网站。`
+              : `❌ **自动预检未通过**，请根据以下提示编辑上方投稿内容：\n\n\`\`\`text\n${msg}\n\`\`\``;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
+
+  create_pr:
+    if: |
+      github.event.action == 'labeled' &&
+      github.event.label.name == 'approved' &&
+      contains(github.event.issue.labels.*.name, 'look-submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validation deps
+        run: python -m pip install --upgrade pip pillow numpy pytest
+
+      - name: Materialize look files and validate
+        id: build
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -c "import os, pathlib; pathlib.Path('/tmp/issue_body.md').write_text(os.environ['ISSUE_BODY'], encoding='utf-8')"
+          python scripts/process_issue_submission.py \
+            --body-file /tmp/issue_body.md \
+            --author "$ISSUE_AUTHOR" \
+            --write \
+            --out-id-file /tmp/look_id.txt
+          LOOK_ID=$(cat /tmp/look_id.txt)
+          echo "look_id=$LOOK_ID" >> "$GITHUB_OUTPUT"
+          python scripts/zplook_tool.py validate
+          pytest -v
+
+      - name: Push branch and open Pull Request
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LOOK_ID: ${{ steps.build.outputs.look_id }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          BRANCH="look/$LOOK_ID-issue-$ISSUE_NUM"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add "looks/$LOOK_ID"
+          git commit -m "feat(looks): add $LOOK_ID from #$ISSUE_NUM"
+          git push -f origin "$BRANCH"
+          EXISTING=$(gh pr list --head "$BRANCH" --json url --jq '.[0].url')
+          if [ -n "$EXISTING" ]; then
+            PR_URL="$EXISTING"
+          else
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "feat(looks): add $LOOK_ID (#$ISSUE_NUM)" \
+              --body "Closes #$ISSUE_NUM\n\nSubmitted by @$ISSUE_AUTHOR via Look Submission Issue Form and validated automatically.")
+          fi
+          echo "url=$PR_URL" >> "$GITHUB_OUTPUT"
+
+      - name: Comment PR URL on Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `🚀 已自动生成 PR：${{ steps.pr.outputs.url }}\n\n合并后将自动更新至 GitHub Pages。`,
+            });

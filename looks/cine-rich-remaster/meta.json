@@ -1,0 +1,23 @@
+{
+  "id": "cine-rich-remaster",
+  "name": "Rich Stock",
+  "short": "RCHS",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "高反差重制胶片风格，高光厚实、色彩饱满。",
+  "tags": [
+    "cinema",
+    "rich",
+    "contrast"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

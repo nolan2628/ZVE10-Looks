@@ -1,0 +1,23 @@
+{
+  "id": "portrait-soft-slide",
+  "name": "Soft Slide",
+  "short": "SFT1",
+  "category": "Portrait",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "柔和人像反转片风格，高光温和、肤色过渡细腻。",
+  "tags": [
+    "portrait",
+    "soft",
+    "skin"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

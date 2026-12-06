@@ -1,0 +1,23 @@
+{
+  "id": "portrait-studio-std",
+  "name": "Studio Neg",
+  "short": "STD1",
+  "category": "Portrait",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "棚拍中性负片基调，保留丰富肤色与布光层次。",
+  "tags": [
+    "portrait",
+    "studio",
+    "neutral"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

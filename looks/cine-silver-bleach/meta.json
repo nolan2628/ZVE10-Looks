@@ -1,0 +1,23 @@
+{
+  "id": "cine-silver-bleach",
+  "name": "Silver Bleach",
+  "short": "BLCH",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "高反差低饱和跳漂质感，适合硬朗人文与阴天。",
+  "tags": [
+    "cinema",
+    "bleach",
+    "contrast"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

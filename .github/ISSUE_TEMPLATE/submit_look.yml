@@ -1,0 +1,97 @@
+name: 提交色彩滤镜 (Submit Look)
+description: 分享你为 Sony ZV-E10 训练或调校的 .zplook / zvp-color-look-v1 色彩配方
+title: "[Look] "
+labels: ["look-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享！请确保提交的滤镜为**你本人原创训练/调校**，或已获得明确的开源再分发授权。
+        如暂未生成 JSON，可在本站「工具箱 / 投稿辅助」页签中拖入 `.zplook` 或 `recipe.json` 一键生成 `meta.json`。
+  - type: input
+    id: look_id
+    attributes:
+      label: 滤镜唯一 ID (look_id)
+      description: 仅使用小写字母、数字、点、短横线或下划线（2~31 字符，建议格式 `你的名字-滤镜名`）
+      placeholder: "e.g. alice-warm-film200"
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 显示名称 (Name)
+      description: 将显示在相机菜单与网页卡片中（UTF-8 < 64 字节）
+      placeholder: "e.g. Warm Film 200"
+    validations:
+      required: true
+  - type: input
+    id: short_name
+    attributes:
+      label: 相机短名 (Short Name)
+      description: 显示在相机缩略标识中（建议 3~6 个英文/数字字符，UTF-8 < 8 字节）
+      placeholder: "e.g. WFLM2"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 风格分类 (Category)
+      options:
+        - Film
+        - Cinema
+        - Portrait
+        - B&W
+        - Landscape
+        - Creative
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: input_space
+    attributes:
+      label: 训练输入域 (Input Space)
+      options:
+        - srgb
+        - slog3
+        - linear
+        - prophoto18
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: 开源再分发协议 (License)
+      options:
+        - CC0-1.0
+        - MIT
+        - CC-BY-4.0
+        - GPL-3.0-or-later
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 风格特点与使用建议
+      description: 简述适用场景、曝光建议、白平衡搭配等
+      placeholder: "暖调日系胶片风格，建议白天日光或自动白平衡偏移 A1..."
+    validations:
+      required: true
+  - type: textarea
+    id: recipe_or_attachment
+    attributes:
+      label: 配方文件 (recipe.json / .zplook 附件)
+      description: 请直接将 `recipe.json` 或 `.zplook` 拖拽上传到下方编辑框，或粘贴完整 JSON 内容
+    validations:
+      required: true
+  - type: textarea
+    id: sample_photos
+    attributes:
+      label: 实拍对比图（可选，强烈建议）
+      description: 可拖拽上传原厂直出 vs 套用滤镜后的实拍对比图
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 声明与确认
+      options:
+        - label: 我确认该滤镜由我原创或持有合法开源再分发权限，未直接搬运未经授权的商业收费 LUT，且未使用第三方商业品牌注册商标命名。
+          required: true

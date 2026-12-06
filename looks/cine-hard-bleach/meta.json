@@ -1,0 +1,23 @@
+{
+  "id": "cine-hard-bleach",
+  "name": "Hard Bleach",
+  "short": "HBLC",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "强反差冷峻电影跳漂风格，暗部扎实。",
+  "tags": [
+    "cinema",
+    "bleach",
+    "cool"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

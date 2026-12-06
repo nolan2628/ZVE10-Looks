@@ -1,0 +1,23 @@
+{
+  "id": "cine-warm-stock",
+  "name": "Warm Stock",
+  "short": "CWRM",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "经典暖调电影胶片质感，肤色温润柔和。",
+  "tags": [
+    "cinema",
+    "warm",
+    "stock"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

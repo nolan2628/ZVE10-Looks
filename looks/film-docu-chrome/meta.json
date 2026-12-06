@@ -1,0 +1,23 @@
+{
+  "id": "film-docu-chrome",
+  "name": "Docu Chrome",
+  "short": "DOCU",
+  "category": "Film",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "低饱和高反差纪实色调，暗部沉稳且高光微冷。",
+  "tags": [
+    "film",
+    "documentary",
+    "street"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

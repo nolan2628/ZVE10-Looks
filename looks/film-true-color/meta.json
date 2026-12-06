@@ -1,0 +1,23 @@
+{
+  "id": "film-true-color",
+  "name": "True Color",
+  "short": "TRUE",
+  "category": "Film",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "兼顾真实色彩还原与明快反差的通用负片风格。",
+  "tags": [
+    "film",
+    "natural",
+    "everyday"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ZVE10-Looks · Sony ZV-E10 社区色彩滤镜中心</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">ZPLOOK01</span>
+        <div>
+          <h1>ZVE10-Looks</h1>
+          <p class="subtitle" data-i18n="subtitle">Sony ZV-E10 (ILCE-ZV-E10) 社区色彩滤镜分享与打包中心</p>
+        </div>
+      </div>
+      <nav class="top-actions" aria-label="Primary actions">
+        <button type="button" class="btn btn-ghost" id="btnInspector" data-i18n="open_inspector">本地预览 / 投稿助手</button>
+        <a class="btn btn-primary" href="https://github.com/nolan2628/ZVE10-Looks/issues/new/choose" target="_blank" rel="noopener" data-i18n="submit_look">分享我的滤镜</a>
+        <a class="btn btn-ghost" href="https://github.com/nolan2628/ZVE10-Plugin" target="_blank" rel="noopener">ZVE10-Plugin</a>
+        <button type="button" class="btn btn-ghost" id="btnLangToggle" aria-label="Switch language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="toolbar card">
+      <div class="toolbar-row">
+        <label class="search-box">
+          <span class="sr-only" data-i18n="search_label">搜索滤镜</span>
+          <input type="search" id="searchInput" placeholder="搜索名称、ID、作者或风格标签..." data-i18n-placeholder="search_ph">
+        </label>
+        <label class="upload-btn btn btn-secondary">
+          <input type="file" id="userPhotoInput" accept="image/*" hidden>
+          <span data-i18n="upload_photo">上传我的照片试色</span>
+        </label>
+        <button type="button" class="btn btn-ghost" id="btnResetPhoto" hidden data-i18n="reset_photo">恢复标准测试图</button>
+      </div>
+      <div class="toolbar-row">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="Look categories"></div>
+        <div class="starter-bundles" id="starterBundles"></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="scene-bar">
+          <span class="scene-label" data-i18n="scene_label">对比场景：</span>
+          <div class="category-pills" id="scenePills" role="tablist" aria-label="Reference scenes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="catalog-meta">
+        <span id="catalogCount">加载中...</span>
+        <span class="hint" data-i18n="hint_sd">导出的 .zplook 文件放入 SD 卡 /ZVP/ 目录，在相机插件「滤镜 -> SD导入」即可使用</span>
+      </div>
+      <div class="looks-grid" id="looksGrid"></div>
+    </section>
+  </main>
+
+  <aside class="pack-bar" id="packBar" aria-label="Custom .zplook bundle builder">
+    <div class="container pack-bar-inner">
+      <div class="pack-summary">
+        <strong id="packCounter">已选 0 / 64 款</strong>
+        <span class="pack-chips" id="packChips"></span>
+      </div>
+      <div class="pack-actions">
+        <button type="button" class="btn btn-ghost" id="btnSelectVisible" data-i18n="select_visible">全选当前筛选</button>
+        <button type="button" class="btn btn-ghost" id="btnClearPack" data-i18n="clear_pack">清空</button>
+        <button type="button" class="btn btn-primary" id="btnExportPack" disabled data-i18n="export_pack">导出 .zplook 集合包</button>
+      </div>
+    </div>
+  </aside>
+
+  <dialog id="previewDialog" closedby="any" aria-labelledby="previewTitle">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <h2 id="previewTitle">Look Preview</h2>
+          <p id="previewSubtitle" class="subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnClosePreview" aria-label="关闭预览">✕</button>
+      </header>
+        <div class="compare-stage" id="compareStage">
+        <canvas id="beforeCanvas" width="640" height="400"></canvas>
+        <div class="after-layer" id="afterLayer">
+          <canvas id="afterCanvas" width="640" height="400"></canvas>
+        </div>
+        <div class="split-line" id="splitLine" aria-hidden="true"></div>
+        <span class="stage-tag tag-left" data-i18n="tag_stock">原厂直出</span>
+        <span class="stage-tag tag-right" id="tagLookName">Look</span>
+      </div>
+      <div class="category-pills" id="dialogScenePills" role="tablist" aria-label="Preview scene switch"></div>
+      <div class="dialog-controls">
+        <label class="range-control">
+          <span data-i18n="split_pos">对比滑杆</span>
+          <input type="range" id="splitRange" min="0" max="100" value="55">
+        </label>
+        <label class="range-control">
+          <span><span data-i18n="strength_label">实时强度</span> (<strong id="strengthVal">100%</strong>)</span>
+          <input type="range" id="strengthRange" min="10" max="200" step="10" value="100">
+        </label>
+      </div>
+      <p id="previewDesc" class="dialog-desc"></p>
+      <div id="previewBadges" class="badges"></div>
+      <footer class="dialog-foot">
+        <button type="button" class="btn btn-secondary" id="btnDialogTogglePack"></button>
+        <button type="button" class="btn btn-primary" id="btnDialogDownloadSingle" data-i18n="download_single">单独下载 .zplook</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <dialog id="inspectorDialog" closedby="any" aria-labelledby="inspectorTitle">
+    <div class="dialog-shell">
+      <header class="dialog-head">
+        <div>
+          <h2 id="inspectorTitle" data-i18n="inspector_title">本地滤镜检验与投稿辅助</h2>
+          <p class="subtitle" data-i18n="inspector_sub">拖入或选择 .zplook 或 recipe.json 文件，即可校验 CRC、实时试色并生成投稿用 meta.json</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnCloseInspector" aria-label="关闭窗口">✕</button>
+      </header>
+      <div class="inspector-body">
+        <label class="dropzone" id="inspectorDropzone">
+          <input type="file" id="inspectorFileInput" accept=".zplook,.json" hidden>
+          <span data-i18n="drop_hint">点击选择或拖入 .zplook / recipe.json 文件</span>
+        </label>
+        <div id="inspectorStatus" class="inspector-status"></div>
+        <div id="inspectorEntries" class="inspector-entries"></div>
+        <div class="inspector-form" id="inspectorForm" hidden>
+          <h3 data-i18n="meta_gen">生成社区投稿 meta.json</h3>
+          <div class="form-grid">
+            <label><span>ID</span><input type="text" id="metaId" placeholder="alice-film-warm"></label>
+            <label><span>Name</span><input type="text" id="metaName" placeholder="Film Warm"></label>
+            <label><span>Short (&lt;8B)</span><input type="text" id="metaShort" placeholder="FWRM" maxlength="7"></label>
+            <label><span>Author</span><input type="text" id="metaAuthor" placeholder="your-github-id"></label>
+            <label><span>Category</span>
+              <select id="metaCategory">
+                <option>Film</option><option>Cinema</option><option>Portrait</option>
+                <option>B&amp;W</option><option>Landscape</option><option>Creative</option><option>Other</option>
+              </select>
+            </label>
+            <label><span>License</span>
+              <select id="metaLicense">
+                <option>CC0-1.0</option><option>MIT</option><option>CC-BY-4.0</option><option>GPL-3.0-or-later</option>
+              </select>
+            </label>
+          </div>
+          <label class="full-width"><span>Description</span><input type="text" id="metaDesc" placeholder="风格特点与曝光/白平衡建议"></label>
+          <div class="dialog-foot">
+            <button type="button" class="btn btn-secondary" id="btnDownloadMeta" data-i18n="dl_meta">下载 meta.json</button>
+            <button type="button" class="btn btn-secondary" id="btnDownloadRecipe" data-i18n="dl_recipe">下载 recipe.json</button>
+            <a class="btn btn-primary" href="https://github.com/nolan2628/ZVE10-Looks/issues/new/choose" target="_blank" rel="noopener" data-i18n="go_issue">前往 GitHub 提交</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

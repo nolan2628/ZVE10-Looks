@@ -1,0 +1,23 @@
+{
+  "id": "cine-pastel-log",
+  "name": "Pastel Cine",
+  "short": "PSTL",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "清淡温和的电影中间调过渡，适合柔和叙事。",
+  "tags": [
+    "cinema",
+    "pastel",
+    "soft"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

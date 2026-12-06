@@ -1,0 +1,23 @@
+{
+  "id": "portrait-studio-hi",
+  "name": "Studio Hi",
+  "short": "STDH",
+  "category": "Portrait",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "略强反差的人像负片风格，适合单灯造型拍摄。",
+  "tags": [
+    "portrait",
+    "studio",
+    "contrast"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

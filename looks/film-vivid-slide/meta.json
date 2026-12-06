@@ -1,0 +1,23 @@
+{
+  "id": "film-vivid-slide",
+  "name": "Vivid Slide",
+  "short": "VVD1",
+  "category": "Landscape",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "高饱和风光反转片色调，天空与植被浓郁通透。",
+  "tags": [
+    "landscape",
+    "vivid",
+    "slide"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

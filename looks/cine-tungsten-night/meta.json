@@ -1,0 +1,23 @@
+{
+  "id": "cine-tungsten-night",
+  "name": "Tungsten Cool",
+  "short": "TUNG",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "室内钨丝灯与都市夜景青橙基调。",
+  "tags": [
+    "cinema",
+    "night",
+    "urban"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

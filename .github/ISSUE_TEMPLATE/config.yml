@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ZVE10-Plugin 主插件问题反馈
+    url: https://github.com/nolan2628/ZVE10-Plugin/issues
+    about: 关于固件安装、插件功能或相机的 Bug 请前往主仓库提交

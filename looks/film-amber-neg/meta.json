@@ -1,0 +1,23 @@
+{
+  "id": "film-amber-neg",
+  "name": "Amber Neg",
+  "short": "AMBR",
+  "category": "Film",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "琥珀暖调复古负片，高光温润柔和。",
+  "tags": [
+    "film",
+    "amber",
+    "warm"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

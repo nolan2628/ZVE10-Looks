@@ -1,0 +1,23 @@
+{
+  "id": "cine-ice-blue",
+  "name": "Ice Blue",
+  "short": "ICEB",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "冷峻青蓝夜景与冷调科幻氛围预设。",
+  "tags": [
+    "cinema",
+    "cool",
+    "night"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

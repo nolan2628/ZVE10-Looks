@@ -1,0 +1,23 @@
+{
+  "id": "film-retro-neg",
+  "name": "Retro Neg",
+  "short": "RTRO",
+  "category": "Film",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "复古青绿高光与暖色阴影的日常街拍负片风格。",
+  "tags": [
+    "film",
+    "retro",
+    "street"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

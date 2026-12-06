@@ -1,0 +1,23 @@
+{
+  "id": "cine-flat-soft",
+  "name": "Cine Soft",
+  "short": "CSFT",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "低对比柔和电影色调，保留大动态范围宽容度。",
+  "tags": [
+    "cinema",
+    "soft",
+    "wide"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

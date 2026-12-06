@@ -1,0 +1,23 @@
+{
+  "id": "cine-tropic-warm",
+  "name": "Tropic Warm",
+  "short": "TRPC",
+  "category": "Cinema",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "金暖高反差阳光外景电影色调。",
+  "tags": [
+    "cinema",
+    "golden",
+    "outdoor"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}

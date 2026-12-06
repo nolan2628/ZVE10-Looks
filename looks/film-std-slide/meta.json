@@ -1,0 +1,23 @@
+{
+  "id": "film-std-slide",
+  "name": "Std Slide",
+  "short": "SLD1",
+  "category": "Film",
+  "input_space": "srgb",
+  "author": "nolan2628",
+  "license": "GPL-3.0-or-later",
+  "description": "标准反转片色彩风格，高光与暗部阶调自然均衡。",
+  "tags": [
+    "film",
+    "slide",
+    "balanced"
+  ],
+  "adjust": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10
+  ]
+}
